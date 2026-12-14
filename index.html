@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-lumen tubes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c111d);--ink:light-dark(#10151f,#e9edf5);--mute:light-dark(#4b5565,#a7b0c2);--line:light-dark(#d6dbe3,#283149);--panel:light-dark(#f2f4f8,#131a2b);--band:light-dark(#1747c9,#10235f);--blue:light-dark(#1747c9,#7ea2ff);--btn:light-dark(#1747c9,#7ea2ff);--btnInk:light-dark(#fff,#0c111d);--clamp:light-dark(#e2530a,#ff8a4c);--tissue:light-dark(#f2b8ae,#7a4440);--lumen:light-dark(#d98579,#4f2926);--tube:light-dark(#f8fafd,#c7d0e2);--edge:light-dark(#6f7a8b,#8f99ac);--vent:light-dark(#b9ceff,#2a4ca3);--dead:light-dark(#e6e6ea,#232832);--deadL:light-dark(#c2c3ca,#3a404d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Source Sans 3",sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;max-width:24ch}h3{font-size:20px;font-weight:600}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:1240px;margin:0 auto}
+p{max-width:70ch}a{color:var(--blue)}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.tg{display:inline-block;font:700 13px/1 "Source Sans 3",sans-serif;padding:3px 6px;border-radius:4px;vertical-align:1px;margin:0 2px;white-space:nowrap}
+.f{background:light-dark(#e2eaff,#1c2d63);color:light-dark(#113a9e,#c6d6ff)}.i{background:light-dark(#fff0d4,#4a3510);color:light-dark(#764800,#ffd590)}.o{background:light-dark(#eee6f7,#33264a);color:light-dark(#52307f,#dcc8f6)}.u{background:light-dark(#ffe0da,#4d1c16);color:light-dark(#a1261a,#ffb6aa)}
+sup a{text-decoration:none;font-weight:700;font-size:13px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 16px/1 "Source Sans 3",sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}button:focus-visible,input:focus-visible{outline:3px solid var(--clamp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(34px,5vw,52px);font-weight:800;max-width:20ch}
+header p{font-size:19px;margin:.2em 0 1em}
+header nav{display:flex;gap:6px 22px;white-space:nowrap;padding-bottom:4px}
+header nav a{color:#fff;font-weight:600;flex:none}
+.legend{font-size:15px;margin-top:14px;color:#dfe7ff}
+.legend .tg{margin-right:4px}
+</style>
+<header class="band">
+ <div class="w">
+  <h1>Double-lumen tubes in thoracic surgery</h1>
+  <p>Left DLT by default. Size from sex and height, downsize when imaging disagrees, place and re-check with the bronchoscope. To collapse a lung, clamp the lumen that leads to it and open that lumen's port.</p>
+  <nav class="scroll"><a href="#clamp">Clamp map</a><a href="#size">Size &amp; depth</a><a href="#check">Bronchoscopic check</a><a href="#side">Left or right</a><a href="#trouble">Troubleshooting</a><a href="#refs">References</a></nav>
+  <div class="legend"><span class="tg f">FACT</span> sourced finding · <span class="tg i">INFERENCE</span> derived from sourced data or anatomy · <span class="tg o">OPINION</span> expert practice · <span class="tg u">UNVERIFIED</span> identifier or value not checked against the primary source</div>
+ </div>
+</header>
+
+<style>
+#clamp .g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:860px){#clamp .g{grid-template-columns:minmax(0,1fr)}}
+#air{width:100%;height:auto;max-height:78vh;display:block}
+#air text{font:14px "Source Sans 3",sans-serif;fill:var(--mute)}
+#air .big{font-size:16px;font-weight:700;fill:var(--ink)}
+.lobe{fill:var(--dead);stroke:var(--deadL);stroke-width:1.5;transition:fill .35s}
+.lobe.v{fill:var(--vent)}.lobe.c{fill:url(#hatch)}
+.aw{fill:none;stroke:var(--tissue);stroke-linecap:round}.awi{fill:none;stroke:var(--lumen);stroke-linecap:round}
+.tb{fill:var(--tube);stroke:var(--edge);stroke-width:1.5}
+.bo{fill:none;stroke:var(--edge);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}.bi{fill:none;stroke:var(--tube);stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round}
+.bc{fill:none;stroke:var(--blue);stroke-width:16;stroke-linecap:round;opacity:.92}
+.tc{fill:none;stroke:var(--edge);stroke-width:1.5;stroke-dasharray:4 3}
+.yc{fill:none;stroke:var(--edge);stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.ycl{fill:none;stroke:var(--tube);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+.clamp{fill:var(--clamp)}.port{fill:var(--bg);stroke:var(--clamp);stroke-width:3}
+.slot{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+.tor{fill:var(--ink)}
+.cap{font-size:15px;color:var(--mute);margin:.4em 0 0}
+.ctl{display:grid;gap:14px;margin:6px 0 18px}
+.ctl label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+#out{background:var(--panel);border-radius:10px;padding:18px 20px}
+#out h3{font-size:22px;margin-bottom:.3em}
+#o-s{margin:0 0 .6em}
+#o-st{margin:0;padding-left:1.3em}#o-st li{margin:.25em 0}
+#o-p{margin:.8em 0 0;padding-top:.7em;border-top:1px solid var(--line);font-size:16px}
+.rule{font-size:19px;margin:.2em 0 1em}
+.mx{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+.mx th,.mx td{border:1px solid var(--line);padding:0;text-align:left}
+.mx th{padding:8px 10px;background:var(--panel);font-weight:700}
+.mx button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;padding:8px 10px;cursor:pointer}
+.mx button:focus-visible{outline:3px solid var(--clamp)}
+.mx button.on{background:var(--btn);color:var(--btnInk)}
+.mx b{display:block}
+</style>
+<section id="clamp" class="band">
+ <div class="w">
+  <h2>Clamp the lumen that leads to the lung you want down</h2>
+  <p class="rule">Bronchial lumen → lung on the tube's side. Tracheal lumen → the other lung. <span class="tg f">FACT</span><sup><a href="#r22">22</a></sup></p>
+  <div class="g">
+   <figure style="margin:0">
+    <svg id="air" viewBox="0 -48 400 490" role="img" aria-label="Schematic airway with a double-lumen tube, lungs coloured by ventilation state">
+     <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--dead)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--deadL)" stroke-width="2.5"/></pattern></defs>
+     <path id="RUL" class="lobe" d="M185,95 C130,80 62,118 50,215 L185,232 Z"/>
+     <path id="RLL" class="lobe" d="M50,215 C42,320 60,390 110,400 C150,405 180,385 185,360 L185,232 Z"/>
+     <path id="LUL" class="lobe" d="M215,95 C270,80 338,118 352,200 L215,280 Z"/>
+     <path id="LLL" class="lobe" d="M352,200 C362,320 342,390 292,400 C255,405 238,380 244,340 C230,325 218,300 215,280 Z"/>
+     <text x="92" y="132" text-anchor="middle">RUL</text><text x="88" y="384" text-anchor="middle">RML + RLL</text>
+     <text x="300" y="138" text-anchor="middle">LUL</text><text x="305" y="350" text-anchor="middle">LLL</text>
+     <rect x="176" y="28" width="48" height="182" rx="12" fill="var(--tissue)"/>
+     <path class="aw" stroke-width="24" d="M196,200 L164,248 M204,200 L262,250"/>
+     <path class="aw" stroke-width="16" d="M178,226 L132,196 M164,248 L150,300 L118,338 M150,300 L162,350 M262,250 L300,214 M262,250 L284,318"/>
+     <path class="awi" stroke-width="12" d="M196,200 L164,248 M204,200 L262,250"/>
+     <path class="awi" stroke-width="7" d="M178,226 L132,196 M164,248 L150,300 L118,338 M150,300 L162,350 M262,250 L300,214 M262,250 L284,318"/>
+     <path class="yc" d="M200,-40 L200,-30 L150,-14 L150,8 L193,22 M200,-30 L250,-14 L250,8 L207,22"/>
+     <path class="ycl" d="M200,-40 L200,-30 L150,-14 L150,8 L193,22 M200,-30 L250,-14 L250,8 L207,22"/>
+     <text x="210" y="-36">from ventilator</text>
+     <text id="limbL" x="132" y="-2" text-anchor="end">tracheal</text>
+     <text id="limbR" x="268" y="-2">bronchial</text>
+     <rect id="clL" class="clamp" x="136" y="-9" width="28" height="8" rx="2"/>
+     <rect id="clR" class="clamp" x="236" y="-9" width="28" height="8" rx="2"/>
+     <circle id="ptL" class="port" cx="150" cy="6" r="4.5"/>
+     <circle id="ptR" class="port" cx="250" cy="6" r="4.5"/>
+     <rect id="shaft" class="tb" x="187" y="20" width="26" height="160" rx="5"/>
+     <line id="div" x1="200" y1="20" x2="200" y2="180" stroke="var(--edge)" stroke-width="1.5"/>
+     <ellipse id="tcuff" class="tc" cx="200" cy="80" rx="23" ry="9"/>
+     <path id="bo" class="bo" d=""/>
+     <path id="bi" class="bi" d=""/>
+     <path id="bc" class="bc" d=""/>
+     <circle id="slot" class="slot" r="3.5" cx="0" cy="0"/>
+     <circle id="tor" class="tor" r="4" cx="193" cy="180"/>
+     <text id="torl" x="172" y="184" text-anchor="end">tracheal lumen opens</text>
+     <text class="big" x="110" y="430" text-anchor="middle">Right lung</text>
+     <text class="big" x="292" y="430" text-anchor="middle">Left lung</text>
+    </svg>
+    <figcaption class="cap">Schematic, patient facing you. Blue band: bronchial cuff; dashed ring: tracheal cuff; orange: clamp with the open port beneath it. Shaded blue = ventilated, hatched = not ventilated.</figcaption>
+   </figure>
+   <div>
+    <div class="ctl">
+     <div><label>Tube</label><div class="seg"><button data-k="side" data-v="L" aria-pressed="true">Left DLT</button><button data-k="side" data-v="R" aria-pressed="false">Right DLT</button></div></div>
+     <div><label>Clamp (exclude)</label><div class="seg"><button data-k="clamp" data-v="trach" aria-pressed="true">Tracheal lumen</button><button data-k="clamp" data-v="bronch" aria-pressed="false">Bronchial lumen</button><button data-k="clamp" data-v="none" aria-pressed="false">None, two-lung</button></div></div>
+     <div><label>Tube position</label><div class="seg"><button data-k="pos" data-v="ok" aria-pressed="true">Correct</button><button data-k="pos" data-v="deep" aria-pressed="false">Too deep</button><button data-k="pos" data-v="shallow" aria-pressed="false">Too shallow</button><button data-k="pos" data-v="contra" aria-pressed="false">Wrong bronchus</button></div></div>
+    </div>
+    <div id="out" aria-live="polite"><h3 id="o-t"></h3><p id="o-s"></p><ol id="o-st"></ol><p id="o-p"></p></div>
+    <table class="mx">
+     <thead><tr><th>Correct position</th><th>Clamp tracheal</th><th>Clamp bronchial</th></tr></thead>
+     <tbody>
+      <tr><th>Left DLT</th><td><button data-m="L,trach"><b>Left lung ventilated</b>right lung down → right-sided surgery</button></td><td><button data-m="L,bronch"><b>Right lung ventilated</b>left lung down → left-sided surgery</button></td></tr>
+      <tr><th>Right DLT</th><td><button data-m="R,trach"><b>Right lung ventilated</b>left lung down → left-sided surgery</button></td><td><button data-m="R,bronch"><b>Left lung ventilated</b>right lung down → right-sided surgery</button></td></tr>
+     </tbody>
+    </table>
+    <p class="cap">Malposition patterns follow the classic auscultation logic and are derived from the anatomy <span class="tg i">INFERENCE</span>; auscultation alone missed malposition in 48% of blindly placed DLTs <span class="tg f">FACT</span><sup><a href="#r10">10</a></sup>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#size{background:var(--panel)}
+#size .g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:860px){#size .g{grid-template-columns:minmax(0,1fr)}}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fm .full{grid-column:1/-1}
+.fm label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.fm input{width:100%;min-height:44px;font:16px "Source Sans 3",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fm small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.res{background:var(--bg);border-radius:10px;padding:20px}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;color:var(--blue);margin:.05em 0 .15em}
+.lad{display:grid;gap:10px;margin:16px 0}
+.lr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 12px;align-items:center}
+.lr .ln{font-weight:700;font-size:15px}
+.ch{display:flex;gap:4px;flex-wrap:wrap}
+.ch b{min-width:40px;text-align:center;padding:6px 0;border-radius:6px;background:var(--panel);color:var(--mute);font-weight:600;font-size:15px}
+.ch b.on{background:var(--btn);color:var(--btnInk)}
+.lr .nt{grid-column:2;font-size:14px;color:var(--mute)}
+@media(max-width:520px){.lr{grid-template-columns:minmax(0,1fr)}.lr .nt{grid-column:1}}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:8px}
+.kv div{border-top:2px solid var(--line);padding-top:8px}
+.kv .n{font:800 28px/1.1 Archivo,sans-serif}
+.kv .l{font-size:14px;color:var(--mute)}
+.warn{color:var(--clamp);font-weight:600}
+</style>
+<section id="size" class="band">
+ <div class="w">
+  <h2>Sex and height pick the first size; imaging refines it</h2>
+  <div class="g">
+   <div>
+    <div class="fm">
+     <div class="full"><label>Sex</label><div class="seg"><button data-k="sex" data-v="M" aria-pressed="true">Male</button><button data-k="sex" data-v="F" aria-pressed="false">Female</button></div></div>
+     <div><label for="h">Height (cm)</label><input id="h" type="number" inputmode="decimal" min="120" max="220" value="175"></div>
+     <div><label for="w">Weight (kg)</label><input id="w" type="number" inputmode="decimal" min="30" max="250" value="78"></div>
+     <div><label for="tw">Tracheal width, CXR (mm)</label><input id="tw" type="number" inputmode="decimal" step="0.5" placeholder="optional"><small>PA film, at the clavicles</small></div>
+     <div><label for="lm">Left main bronchus, CT (mm)</label><input id="lm" type="number" inputmode="decimal" step="0.5" placeholder="optional"><small>Inner diameter, just below carina</small></div>
+    </div>
+    <p class="cap">Opens with example values (male, 175 cm, 78 kg).</p>
+    <p style="font-size:16px">Weight does not predict airway size: left main bronchial diameter correlates poorly with sex, age, height or weight <span class="tg f">FACT</span><sup><a href="#r17">17</a></sup>. It is used here for BMI (airway and desaturation risk) only; ventilation is set on predicted body weight from height and sex <span class="tg f">FACT</span><sup><a href="#r16">16</a></sup>.</p>
+   </div>
+   <div class="res">
+    <div style="font-weight:700">Suggested left DLT</div>
+    <div class="big" id="sug">–</div>
+    <div id="sugn" style="font-size:16px"></div>
+    <div class="lad" id="lad"></div>
+    <div class="kv">
+     <div><div class="n" id="dep">–</div><div class="l">Initial depth at incisors, left DLT <span class="tg f">FACT</span><sup><a href="#r2">2</a></sup></div></div>
+     <div><div class="n" id="pbw">–</div><div class="l">Predicted body weight <span class="tg f">FACT</span><sup><a href="#r16">16</a></sup></div></div>
+     <div><div class="n" id="vt">–</div><div class="l">OLV tidal volume, 4–6 mL/kg PBW <span class="tg o">OPINION</span><sup><a href="#r15">15</a></sup></div></div>
+     <div><div class="n" id="bmi">–</div><div class="l">BMI</div></div>
+    </div>
+    <p id="flags" style="font-size:16px;margin-bottom:0"></p>
+   </div>
+  </div>
+  <p style="font-size:16px;margin-top:22px">Depth: about 29 cm at 170 cm, ±1 cm per 10 cm of height, but normally distributed around that mean, so it is a starting point only <span class="tg f">FACT</span><sup><a href="#r2">2</a></sup>; below about 155 cm the formula fails <span class="tg f">FACT</span> <span class="tg u">UNVERIFIED</span><sup><a href="#r19">19</a></sup>. Right DLT: no validated height formula; the right main bronchus is short, so it usually sits somewhat shallower and is placed by bronchoscope <span class="tg o">OPINION</span>. Demographic and CXR methods overestimate the adequate size in many patients, and in some women chose tubes whose bronchial segment was wider than the bronchus <span class="tg f">FACT</span><sup><a href="#r7">7</a></sup>. A fixed 35 Fr policy showed no difference in hypoxaemia, isolation or repositioning versus conventional sizing; about 2% needed further downsizing <span class="tg f">FACT</span><sup><a href="#r4">4</a></sup>. Bronchial segment should be 2–3 mm narrower than the bronchus <span class="tg f">FACT</span><sup><a href="#r21">21</a></sup>; bronchial outer diameters vary between brands and even between tubes of the same nominal size <span class="tg f">FACT</span><sup><a href="#r17">17</a></sup>.</p>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--btn);color:var(--btnInk);font:800 17px/34px Archivo,sans-serif;text-align:center}
+.steps li::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;border-left:2px solid var(--line)}
+.steps li:last-child::after{display:none}
+</style>
+<section id="check" class="band">
+ <div class="w">
+  <h2>Auscultation misses up to half of malpositions: confirm with the bronchoscope</h2>
+  <p>Routine fibreoptic checks after intubation and again after lateral positioning: more than one third of DLTs needed repositioning <span class="tg f">FACT</span><sup><a href="#r9">9</a></sup>.</p>
+  <div class="two">
+   <div><h3>Left DLT</h3><ol class="steps">
+    <li><b>Through the tracheal lumen:</b> carina in view; upper edge of the blue bronchial cuff just below it in the left main bronchus, not herniating over the carina; right main bronchus open (identify the RUL orifice to be sure of the side). <span class="tg f">FACT</span><sup><a href="#r22">22</a></sup></li>
+    <li><b>Through the bronchial lumen:</b> patent lumen and the LUL/LLL bifurcation ahead, so the tip is not in a lobar bronchus. <span class="tg f">FACT</span><sup><a href="#r22">22</a></sup></li>
+    <li><b>Repeat after turning lateral</b>, after head or neck movement and whenever pressures or SpO₂ change. Margin of safety = left main bronchial length minus cuff-to-tip distance. <span class="tg f">FACT</span><sup><a href="#r8">8</a></sup></li>
+   </ol></div>
+   <div><h3>Right DLT</h3><ol class="steps">
+    <li><b>Through the tracheal lumen:</b> carina; blue cuff edge just below it in the right main bronchus, not herniated. <span class="tg f">FACT</span><sup><a href="#r22">22</a></sup></li>
+    <li><b>Through the bronchial lumen:</b> RUL orifice seen through the ventilation slot; bronchus intermedius ahead. <span class="tg f">FACT</span><sup><a href="#r22">22</a></sup></li>
+    <li><b>Re-check often:</b> the margin is the slot length minus the RUL orifice diameter; tiny movements occlude the RUL. <span class="tg f">FACT</span><sup><a href="#r8">8</a></sup></li>
+   </ol></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#side{background:var(--panel)}
+.bars{display:grid;gap:10px;margin:8px 0 6px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar .t{height:26px;border-radius:5px;background:var(--btn);color:var(--btnInk);font-weight:700;font-size:14px;line-height:26px;padding-left:8px;white-space:nowrap}
+.bar .t.r{background:var(--clamp);color:#fff}
+ul.tight{padding-left:1.2em;margin:.3em 0}ul.tight li{margin:.3em 0}
+</style>
+<section id="side" class="band">
+ <div class="w">
+  <h2>Left DLT by default; right DLT when the left main bronchus is the problem</h2>
+  <div class="two">
+   <div>
+    <h3>Why the left is forgiving</h3>
+    <div class="bars">
+     <div class="bar"><span>Left main, male</span><div class="t" style="width:82%">49 ± 8 mm</div></div>
+     <div class="bar"><span>Left main, female</span><div class="t" style="width:73%">44 ± 7 mm</div></div>
+     <div class="bar"><span>Right main, male</span><div class="t r" style="width:32%">19 ± 6 mm</div></div>
+     <div class="bar"><span>Right main, female</span><div class="t r" style="width:25%">15 ± 5 mm</div></div>
+    </div>
+    <p style="font-size:15px;color:var(--mute)">Main bronchial lengths, scale 0–60 mm <span class="tg f">FACT</span><sup><a href="#r8">8</a></sup></p>
+    <p>Yet with experienced users, right and left Mallinckrodt DLTs had identical intraoperative hypoxaemia, hypercapnia and airway-pressure profiles (241 right, 450 left, used contralateral to surgery) <span class="tg f">FACT</span><sup><a href="#r11">11</a></sup>; right DLTs for left surgery did not increase RUL collapse versus a modified left DLT <span class="tg f">FACT</span><sup><a href="#r12">12</a></sup>.</p>
+   </div>
+   <div>
+    <h3>Reach for a right DLT</h3>
+    <ul class="tight">
+     <li>Endoluminal tumour, stenosis or stent in the left main bronchus</li>
+     <li>Extrinsic compression or distortion of the left main bronchus (e.g. descending thoracic aortic aneurysm, mediastinal mass)</li>
+     <li>Left sleeve resection, left pneumonectomy, left single-lung transplant</li>
+    </ul>
+    <p><span class="tg o">OPINION</span><sup><a href="#r13">13</a>,<a href="#r18">18</a></sup> Check the CT for a short RUL take-off or a tracheal bronchus before choosing right <span class="tg i">INFERENCE</span>.</p>
+    <h3 style="margin-top:18px">Consider a bronchial blocker instead</h3>
+    <p>Predicted difficult laryngoscopy, tracheostomy or nasal route, need for selective lobar block, or postoperative ventilation planned (no tube exchange) <span class="tg o">OPINION</span>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.6fr);gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.tr h3{font-size:18px;margin:0}.tr p{margin:0;font-size:16px}.tr .c{color:var(--mute)}
+@media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr)}}
+.hx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:h;margin:12px 0 20px;padding:0;list-style:none}
+.hx li{counter-increment:h;background:var(--panel);border-radius:8px;padding:12px;font-size:16px;border-top:4px solid var(--blue)}
+.hx li::before{content:counter(h);display:block;font:800 22px/1 Archivo,sans-serif;color:var(--blue);margin-bottom:6px}
+</style>
+<section id="trouble" class="band">
+ <div class="w">
+  <h2>When one-lung ventilation goes wrong</h2>
+  <h3>Desaturation on OLV, in sequence</h3>
+  <ol class="hx">
+   <li>FiO₂ 1.0; tell the surgeon</li>
+   <li>Bronchoscope: position, secretions, kink</li>
+   <li>Recruit the ventilated lung, then titrate PEEP</li>
+   <li>Check haemodynamics, cardiac output, Hb</li>
+   <li>CPAP or O₂ insufflation to the operative lung (costs VATS view)</li>
+   <li>Intermittent two-lung ventilation</li>
+   <li>Surgeon: pulmonary artery clamp if pneumonectomy</li>
+  </ol>
+  <p style="font-size:16px;margin-top:-8px">Sequence per expert review <span class="tg o">OPINION</span><sup><a href="#r14">14</a></sup>. Right-sided surgery carries more risk because the right lung, about 10% larger, is the one collapsed <span class="tg f">FACT</span><sup><a href="#r20">20</a></sup>.</p>
+  <div class="tr"><h3>High airway pressure after clamping</h3><p class="c">Tube deep (upper-lobe orifice blocked), cuff herniation, kink, secretions, bronchospasm</p><p>Bronchoscope through both lumens; withdraw under vision until the cuff edge sits just below the carina; suction; bronchodilator if wheeze. <span class="tg i">INFERENCE</span></p></div>
+  <div class="tr"><h3>Operative lung won't collapse</h3><p class="c">Port not opened, wrong lumen clamped, bronchial cuff leaking or above the carina, emphysema</p><p>Open the port distal to the clamp; gentle suction through it; check the seal by bronchoscope. Pre-oxygenate with FiO₂ 1.0 before clamping to speed absorption collapse. <span class="tg o">OPINION</span></p></div>
+  <div class="tr"><h3>No seal / leak into the operative side</h3><p class="c">Undersized tube, cuff in the trachea, cuff damaged</p><p>Inflate the bronchial cuff in small steps under bronchoscopic view; needing more than about 3 mL suggests undersizing or malposition. <span class="tg o">OPINION</span></p></div>
+  <div class="tr"><h3>Airway trauma risk</h3><p class="c">Oversized tube, stylet beyond the tip, overinflated bronchial cuff, nitrous oxide diffusing into cuffs</p><p>Size by imaging when available; inflate the bronchial cuff only for OLV; avoid N₂O; deflate cuffs before any repositioning. <span class="tg i">INFERENCE</span></p></div>
+  <div class="tr"><h3>Ventilation needed after surgery</h3><p class="c">Oedema, prolonged procedure, poor gas exchange</p><p>Exchange to a single-lumen tube over an airway exchange catheter with video laryngoscope, or withdraw the DLT to a tracheal position with the bronchial cuff down. <span class="tg o">OPINION</span></p></div>
+ </div>
+</section>
+
+<style>
+#refs{background:var(--panel)}
+#refs ol{padding-left:1.6em;margin:0;columns:2 420px;column-gap:40px}
+#refs li{font-size:15px;margin:0 0 .6em;break-inside:avoid}
+#refs li:target{background:light-dark(#fff4c2,#3d3300)}
+footer{font-size:15px;color:var(--mute)}
+</style>
+<section id="refs" class="band">
+ <div class="w">
+  <h2>References</h2>
+  <ol>
+   <li id="r1">Slinger P, Campos JH. Anesthesia for thoracic surgery. In: Gropper MA et al., eds. <i>Miller's Anesthesia</i>, 9th ed. Elsevier; 2020. Sex/height sizing table (as reproduced in ref. 21). <span class="tg u">UNVERIFIED</span> page range</li>
+   <li id="r2">Brodsky JB, Benumof JL, Ehrenwerth J, Ozaki GT. Depth of placement of left double-lumen endobronchial tubes. <i>Anesth Analg</i> 1991;73:570–572. PMID 1952136</li>
+   <li id="r3">Brodsky JB, Macario A, Mark JB. Tracheal diameter predicts double-lumen tube size: a method for selecting left double-lumen tubes. <i>Anesth Analg</i> 1996;82:861–864. doi:10.1097/00000539-199604000-00032. PMID 8615510</li>
+   <li id="r4">Amar D, Desiderio DP, Heerdt PM, et al. Practice patterns in choice of left double-lumen tube size for thoracic surgery. <i>Anesth Analg</i> 2008;106:379–383. doi:10.1213/ane.0b013e3181602e41. PMID 18227288</li>
+   <li id="r5">Roldi E, Inghileri P, Dransart-Raye O, et al. Use of tracheal ultrasound combined with clinical parameters to select left double-lumen tube size. <i>Eur J Anaesthesiol</i> 2019;36:215–220. doi:10.1097/EJA.0000000000000939. PMID 30540641</li>
+   <li id="r6">Shah SB, Hariharan U, Chawla R. Choosing the correct-sized adult double-lumen tube: quest for the Holy Grail. <i>Ann Card Anaesth</i> 2023;26:124–132. doi:10.4103/aca.aca_140_22. PMID 37706375 (tracheal-width cut-offs ≥18/16/15 mm → 41/39/37 Fr)</li>
+   <li id="r7">Common double-lumen tube selection methods overestimate adequate tube sizes in individual patients: a 3D reconstruction study. <i>BMC Anesthesiol</i> 2024. doi:10.1186/s12871-024-02605-7 <span class="tg u">UNVERIFIED</span> authors, PMID</li>
+   <li id="r8">Benumof JL, Partridge BL, Salvatierra C, Keating J. Margin of safety in positioning modern double-lumen endotracheal tubes. <i>Anesthesiology</i> 1987;67:729–738. PMID 3674473</li>
+   <li id="r9">Klein U, Karzai W, Bloos F, et al. Role of fiberoptic bronchoscopy in conjunction with the use of double-lumen tubes for thoracic anesthesia: a prospective study. <i>Anesthesiology</i> 1998;88:346–350. PMID 9477054</li>
+   <li id="r10">Placement of double-lumen endobronchial tubes: correlation between clinical impressions and bronchoscopic findings. <i>Br J Anaesth</i> 1986;58:1317–1320. doi:10.1093/bja/58.11.1317. PMID 3778796</li>
+   <li id="r11">Ehrenfeld JM, Walsh JL, Sandberg WS. Right- and left-sided Mallinckrodt double-lumen tubes have identical clinical performance. <i>Anesth Analg</i> 2008;106:1847–1852. doi:10.1213/ane.0b013e31816f24d5. PMID 18499621</li>
+   <li id="r12">Campos JH, Massa FC, Kernstine KH. The incidence of right upper-lobe collapse when comparing a right-sided double-lumen tube versus a modified left double-lumen tube for left-sided thoracic surgery. <i>Anesth Analg</i> 2000;90:535–540. PMID 10702432</li>
+   <li id="r13">Slinger P. The clinical use of right-sided double-lumen tubes. <i>Can J Anaesth</i> 2010;57:293–300. doi:10.1007/s12630-009-9262-z. PMID 20058114</li>
+   <li id="r14">Campos JH, Feider A. Hypoxia during one-lung ventilation: a review and update. <i>J Cardiothorac Vasc Anesth</i> 2018;32:2330–2338. doi:10.1053/j.jvca.2017.12.026. PMID 29361458</li>
+   <li id="r15">Lohser J, Slinger P. Lung injury after one-lung ventilation: a review of the pathophysiologic mechanisms affecting the ventilated and the collapsed lung. <i>Anesth Analg</i> 2015;121:302–318. <span class="tg u">UNVERIFIED</span> PMID/DOI</li>
+   <li id="r16">ARDS Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and ARDS. <i>N Engl J Med</i> 2000;342:1301–1308 (PBW formula). PMID 10793162 <span class="tg u">UNVERIFIED</span> this session</li>
+   <li id="r17">Russell WJ, Strong TS. Dimensions of double-lumen tracheobronchial tubes. <i>Anaesth Intensive Care</i> 2003;31:50–53. <span class="tg u">UNVERIFIED</span> PMID</li>
+   <li id="r18">Pedoto A. How to choose the double-lumen tube size and side: the eternal debate. <i>Anesthesiol Clin</i> 2012;30:671–681. PMID 23089502</li>
+   <li id="r19">Yasumoto M, et al. Optimal depth of insertion of left-sided double-lumen endobronchial tubes cannot be predicted from body height in below average-sized adult patients. <i>Eur J Anaesthesiol</i> 2006. <span class="tg u">UNVERIFIED</span> volume, PMID</li>
+   <li id="r20">OpenAnesthesia. Hypoxia during one-lung ventilation (keyword summary). openanesthesia.org/keywords/hypoxia-during-one-lung-ventilation</li>
+   <li id="r21">Sizing double-lumen tubes by direct measurement of the mainstem bronchus. <i>Braz J Anesthesiol</i> 2024;74(2):844481. doi:10.1016/j.bjane.2024.844481</li>
+   <li id="r22">Double-Lumen Endobronchial Tubes. StatPearls [Internet], updated 2023. NCBI Bookshelf NBK535366</li>
+   <li id="r23">Sustic A, Miletic D, Protic A, et al. Can ultrasound be useful for predicting the size of a left double-lumen bronchial tube? <i>J Clin Anesth</i> 2008;20:247–252. doi:10.1016/j.jclinane.2007.11.002. PMID 18617120</li>
+   <li id="r24">Bronchial outer diameters used in the CT row (Shiley left DLT, mm: 35 Fr 9.5, 37 Fr 9.9, 39 Fr 10.2, 41 Fr 10.8): 35 Fr matches APSF Newsletter, June 2019; other sizes from a secondary institutional guide. <span class="tg u">UNVERIFIED</span> check your brand's data sheet</li>
+  </ol>
+  <footer style="margin-top:28px">
+   <p>[META] Skills: thoracic airway anatomy → clamp logic and malposition patterns; lung-isolation evidence appraisal → sizing and side; OLV physiology → hypoxaemia sequence | Valid: identifiers checked except where marked UNVERIFIED | Educational aid; local protocol and bronchoscopic confirmation take precedence.</p>
+  </footer>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={side:'L',clamp:'trach',pos:'ok'};
+const Z={sex:'M'};
+const ALL=['RUL','RLL','LUL','LLL'],RT=['RUL','RLL'],LT=['LUL','LLL'];
+const BR={L:{ok:LT,deep:['LLL'],shallow:ALL,contra:['RLL']},R:{ok:RT,deep:['RLL'],shallow:ALL,contra:LT}};
+const TR={L:{ok:RT,deep:[],shallow:[],contra:LT},R:{ok:LT,deep:[],shallow:[],contra:RT}};
+const GEO={
+ L:{ok:{t:180,p:'M207,180 L207,196 L246,236',c:'M222,212 L236,226'},
+    deep:{t:212,p:'M207,212 L262,250 L276,292',c:'M263,255 L271,277'},
+    shallow:{t:140,p:'M207,140 L207,172',c:'M200,160 L200,166',w:40},
+    contra:{t:180,p:'M207,180 L200,196 L170,240',c:'M190,212 L178,230'}},
+ R:{ok:{t:180,p:'M193,180 L193,196 L166,244',c:'M187,207 L173,229',s:[178,222]},
+    deep:{t:205,p:'M193,205 L164,248 L152,292',c:'M161,256 L155,278',s:[168,238]},
+    shallow:{t:140,p:'M193,140 L193,172',c:'M200,160 L200,166',w:40,s:[193,150]},
+    contra:{t:180,p:'M193,180 L200,196 L240,234',c:'M219,213 L232,226',s:[229,215]}}};
+const NM={L:'left',R:'right'},OT=s=>s==='L'?'R':'L',CAP=s=>s[0].toUpperCase()+s.slice(1);
+const key=a=>[...a].sort().join();
+const DESC={'':'no lung (no effective ventilation)','LLL,LUL,RLL,RUL':'both lungs (no isolation)','RLL,RUL':'right lung','LLL,LUL':'left lung','RLL':'right middle/lower lobes only, RUL not ventilated','LLL':'left lower lobe only, LUL not ventilated'};
+const AUS={'':'none or very faint, high pressure','LLL,LUL,RLL,RUL':'bilateral','RLL,RUL':'right only','LLL,LUL':'left only','RLL':'right, RUL silent','LLL':'left, upper zone silent'};
+const PIT={
+ Ltrach:'Only the left lung is ventilated, through the bronchial lumen. If the tube is too deep the LUL orifice is blocked: the LUL/LLL bifurcation must be visible through the bronchial lumen.',
+ Lbronch:'The right lung is ventilated through the tracheal lumen. A bronchial cuff herniating over the carina (tube shallow or cuff overinflated) obstructs the right main bronchus: check from the tracheal lumen.',
+ Rtrach:'The RUL is ventilated only through the slot in the bronchial lumen. Slot misaligned → RUL collapse and hypoxaemia: confirm the RUL orifice through the slot.',
+ Rbronch:'Left lung via the tracheal lumen. The short right-sided bronchial segment can slip back into the trachea with small movements: loss of isolation on the operative side.'};
+const PN={deep:'Too deep',shallow:'Too shallow',contra:'In the wrong main bronchus'};
+const FIX={
+ deep:s=>['Deflate the bronchial cuff.',s==='L'?'Withdraw under bronchoscopic view until the blue cuff edge sits just below the carina and the LUL/LLL bifurcation is visible.':'Withdraw under bronchoscopic view until the slot faces the RUL orifice.','Re-inflate with the minimum volume that seals; re-check after positioning.'],
+ shallow:s=>['Deflate both cuffs.','Pass the bronchoscope through the bronchial lumen into the '+NM[s]+' main bronchus and railroad the tube over it.','Re-inflate and re-check from the tracheal lumen.'],
+ contra:s=>['Deflate both cuffs and withdraw the tube into the trachea.','Steer the bronchoscope into the '+NM[s]+' main bronchus first, then advance the tube over it.','Turning the head to the '+NM[OT(s)]+' can help enter the '+NM[s]+' bronchus (OPINION).']};
+
+function render(){
+ const g=GEO[S.side][S.pos],b=BR[S.side][S.pos],t=TR[S.side][S.pos];
+ const V=new Set(S.clamp==='trach'?b:S.clamp==='bronch'?t:[...b,...t]);
+ ALL.forEach(l=>{const e=$(l);e.classList.toggle('v',V.has(l));e.classList.toggle('c',!V.has(l))});
+ $('shaft').setAttribute('height',g.t-20);$('div').setAttribute('y2',g.t);
+ $('tcuff').setAttribute('cy',g.t-100);
+ ['bo','bi'].forEach(i=>$(i).setAttribute('d',g.p));
+ $('bc').setAttribute('d',g.c);$('bc').style.strokeWidth=g.w||16;
+ const tx=S.side==='L'?193:207;$('tor').setAttribute('cx',tx);$('tor').setAttribute('cy',g.t);
+ $('torl').setAttribute('y',g.t+5);
+ const sl=$('slot');if(S.side==='R'&&g.s){sl.style.display='';sl.setAttribute('cx',g.s[0]);sl.setAttribute('cy',g.s[1])}else sl.style.display='none';
+ const leftIsTr=S.side==='L';
+ $('limbL').textContent=leftIsTr?'tracheal':'bronchial';$('limbR').textContent=leftIsTr?'bronchial':'tracheal';
+ const clampLeft=S.clamp==='none'?null:((S.clamp==='trach')===leftIsTr);
+ $('clL').style.display=$('ptL').style.display=clampLeft===true?'':'none';
+ $('clR').style.display=$('ptR').style.display=clampLeft===false?'':'none';
+ let T,Sub,St=[],P;
+ if(S.pos==='ok'){
+  if(S.clamp==='none'){
+   T='Two-lung ventilation';
+   Sub='Tracheal lumen → '+NM[OT(S.side)]+' lung; bronchial lumen → '+NM[S.side]+' lung. Both cuffs inflated, the bronchial one with the minimum volume that seals.';
+   St=['To collapse the '+NM[S.side]+' lung: clamp the bronchial lumen.','To collapse the '+NM[OT(S.side)]+' lung: clamp the tracheal lumen.'];
+   P='Check bilateral, symmetric breath sounds first, then isolate each side in turn before the patient is turned.';
+  }else{
+   const lu=S.clamp==='trach'?'tracheal':'bronchial',vs=S.clamp==='trach'?S.side:OT(S.side),ds=OT(vs);
+   T=CAP(NM[vs])+' lung ventilated · '+NM[ds]+' lung down';
+   Sub='For '+NM[ds]+'-sided surgery.';
+   St=['Clamp the <b>'+lu+'</b> limb of the Y-connector, between the Y-piece and the tube.','Open the '+lu+' port <b>distal to the clamp</b>: the '+NM[ds]+' lung empties to air (gentle suction speeds it).','Expect chest rise and breath sounds on the '+NM[vs]+' side only; peak pressure rises. Reset tidal volume to 4–6 mL/kg PBW.','Re-check with the bronchoscope after lateral positioning.','To reverse: close the port, remove the clamp, re-expand under direct vision.'];
+   P=PIT[S.side+S.clamp];
+  }
+ }else{
+  const cl=S.clamp==='trach'?'tracheal clamped':S.clamp==='bronch'?'bronchial clamped':'two-lung';
+  T=PN[S.pos]+' · '+cl+' → '+DESC[key(V)];
+  const u=[...new Set([...b,...t])];
+  const row=[['Clamp tracheal',AUS[key(b)],'trach'],['Clamp bronchial',AUS[key(t)],'bronch'],['Two-lung',AUS[key(u)],'none']];
+  Sub='Breath sounds: '+row.map(r=>(r[2]===S.clamp?'<b>':'')+r[0]+' → '+r[1]+(r[2]===S.clamp?'</b>':'')).join(' · ')+'.';
+  St=FIX[S.pos](S.side);
+  P='Auscultation raises the suspicion; the bronchoscope makes the diagnosis.';
+ }
+ $('o-t').textContent=T;$('o-s').innerHTML=Sub;$('o-st').innerHTML=St.map(x=>'<li>'+x+'</li>').join('');$('o-p').textContent=P;
+ document.querySelectorAll('[data-k]').forEach(x=>{const k=x.dataset.k;if(k in S)x.setAttribute('aria-pressed',String(S[k]===x.dataset.v))});
+ document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',S.pos==='ok'&&x.dataset.m===S.side+','+S.clamp));
+}
+
+const SIZES=[28,32,35,37,39,41],OD={41:10.8,39:10.2,37:9.9,35:9.5};
+function calc(){
+ const h=parseFloat($('h').value),w=parseFloat($('w').value),tw=parseFloat($('tw').value),lm=parseFloat($('lm').value),m=Z.sex==='M';
+ document.querySelectorAll('[data-k="sex"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===Z.sex)));
+ if(!(h>=120&&h<=220)){$('sug').textContent='–';$('sugn').innerHTML='<span class="warn">Enter a height between 120 and 220 cm.</span>';$('lad').innerHTML='';['dep','pbw','vt','bmi'].forEach(i=>$(i).textContent='–');$('flags').textContent='';return}
+ const rows=[];
+ let sh=m?(h>=170?41:39):(h>=160?37:35),shn=m?'Male: ≥170 cm → 41, <170 → 39':'Female: ≥160 cm → 37, <160 → 35';
+ if(!m&&h<152)shn+='; very short: consider 32 Fr (OPINION)';
+ rows.push({n:'Sex + height',s:sh,t:shn+' [1]'});
+ rows.push({n:'Fixed small tube',s:35,t:'35 Fr regardless of sex/height: no outcome difference [4]',ref:true});
+ let ts=null;if(tw>0){ts=tw>=18?41:tw>=16?39:tw>=15?37:35}
+ rows.push({n:'Tracheal width, CXR',s:ts,t:ts?('Width '+tw+' mm'+(tw<14?' — below the tables; consider 32 Fr or CT sizing':'')+' [3,6]. Do not apply to ultrasound outer diameter [5,23]'):'Optional: ≥18 → 41, ≥16 → 39, ≥15 → 37, <15 → 35 [3,6]'});
+ let ls=null;if(lm>0){const mx=lm-2;ls=[41,39,37,35].find(s=>OD[s]<=mx)||32}
+ rows.push({n:'LMB diameter, CT',s:ls,t:ls?('Largest bronchial OD ≤ '+(lm-2).toFixed(1)+' mm (bronchus − 2 mm) [21]'+(ls===32?'; no 35–41 fits: 32 Fr or smaller':'')+'. ODs UNVERIFIED [24]'):'Optional: bronchial segment 2–3 mm narrower than the bronchus [21]'});
+ $('lad').innerHTML=rows.map(r=>'<div class="lr"><span class="ln">'+r.n+'</span><span class="ch">'+SIZES.map(s=>'<b class="'+(s===r.s?'on':'')+'">'+s+'</b>').join('')+'</span><span class="nt">'+r.t+'</span></div>').join('');
+ const im=[ts,ls].filter(x=>x);const sug=Math.min(sh,...im);
+ $('sug').textContent=sug+' Fr';
+ $('sugn').innerHTML=(im.length?'Smallest of sex/height and imaging estimates':'From sex and height')+'; keep one size smaller in the room <span class="tg o">OPINION</span>';
+ const d=29+(h-170)/10;$('dep').textContent=d.toFixed(1)+' cm';
+ const pbw=(m?50:45.5)+0.91*(h-152.4);$('pbw').textContent=pbw.toFixed(0)+' kg';
+ const r10=x=>Math.round(x/10)*10;$('vt').textContent=r10(4*pbw)+'–'+r10(6*pbw)+' mL';
+ const f=[];
+ if(h<155)f.push('<span class="warn">Height under 155 cm: depth formula unreliable [19].</span>');
+ if(w>0){const bmi=w/((h/100)**2);$('bmi').textContent=bmi.toFixed(1);
+  if(bmi>=40)f.push('<span class="warn">BMI ≥ 40:</span> ramped position, video laryngoscope, consider SLT + bronchial blocker if laryngoscopy predicted difficult <span class="tg o">OPINION</span>');
+  else if(bmi>=30)f.push('BMI ≥ 30: lower FRC, faster desaturation at induction and on OLV <span class="tg i">INFERENCE</span>');
+  else if(bmi<18.5)f.push('BMI < 18.5: small airway likely; prefer imaging-based sizing <span class="tg o">OPINION</span>');
+ }else $('bmi').textContent='–';
+ $('flags').innerHTML=f.join('<br>');
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-k]');
+ if(b){const k=b.dataset.k,v=b.dataset.v;if(k==='sex'){Z.sex=v;calc()}else{S[k]=v;render()}return}
+ const m=e.target.closest('[data-m]');
+ if(m){const p=m.dataset.m.split(',');S.side=p[0];S.clamp=p[1];S.pos='ok';render()}
+});
+['h','w','tw','lm'].forEach(i=>$(i).addEventListener('input',calc));
+render();calc();
+}
+</script>
+</body>
+</html>
